@@ -1,0 +1,169 @@
+ReSTful Apis
+
+1. ReST - Representational State Transfer : its a rule for server for one using the service to what it does and how it does.
+
+2. PUT - will update the resource
+PATCH - will update a piece of that resource
+HAETOS - Hypermedia  as the Engine of Application State
+
+3. npm install express --save
+
+4. node server.js
+
+5. npm install -g gulp --save
+
+6. npm install gulp-nodemon
+
+7. To Run gulp file : just type >gulp
+
+8: In Case to send response :
+simple string : res.send();
+json : res.json();
+html : res.render();
+
+9. For nice view of Json in browser :
+dowload jsonviewer
+
+10. npm install mongoose -save
+
+11. Postman - replicates all http verbs
+
+12. Bodyparser - is a middleware that allows express to read the body  and then parse that into  a JSON Object that we can understand.
+
+13. npm install body-parser --save
+
+14. Steps :
+-- define routes to define whatare api looks like (express.Router).
+-- setup base from api to be used(app.use). 
+-- create routes for api
+
+15. npm install mongoose --save
+-- take data in mongo and convert it into JSON object that can be used in our application.
+
+16. Mongose creating steps:
+--meention mongoose requirement.
+--db connect to database.
+
+17. model - translates the data it gets out of database.
+
+18. 
+
+
+
+
+
+
+
+
+
+
+
+
+Node & Express
+
+1. npm use 8.9.4 // use npm versions
+2. npm alias default 8.9.4
+3. ^ (caret) ~{tilde}
+4. ^4.13.3 - means any version any version after first dot, 4.xx.x
+~4.13.3 - means any version after second dot, 4.13.x
+4.13.3 - means current version 4.13.3
+5. vi ~/.npmrc // save dependency automatically in package.json if forgot to mention --save
+6. Nodejs - open source runtime environment for javascript to run on server.
+7. npm install chalk --save -- chalk adds color to output on console
+8. console.log('Starting server on PORT ' + chalk.green('3000'));
+  console.log(`Starting server on PORT ${chalk.green('3000')}`);
+-- Way to embed code in string
+9. npm install debug --save
+var debug = require('debug')('app');
+10. debug runs only in debug mode. instead connsole.log() debug ,must be used as it not runs on production.
+11. start debug server -- set DEBUG=*& node server.js
+-- set DEBUG=server & node server.js
+-- set DEBUG=server nodemon node server.js
+12. npm install morgan --save
+13. app.use(morgan('combined')); //app.use(require('morgan')('combined'));
+14. __DIRNAME means current directory
+15. app.get('/', function(req, res) {
+res.sendFile(__DIRNAME + '/views/index.html');
+});  OR
+var path = require('path');
+app.get('/', function(req, res) {
+res.sendFile(path.join(__dirname,'/views/index.html'));
+//res.sendFile(path.join(__dirname,'/views/','/index.html'));
+});
+16. use public folder 'css' & 'js'
+app.use(express.static(path.join('__dirname', '/public')));
+
+17. npm install bootstrap jquery
+
+18. hanlde files from two different paths if not found in public folder
+app.use('/css', express.static(path.join(__dirname, '/node_nodules/bootstrap/dist/css/css')));
+app.use('/js', express.static(path.join(__dirname, '/node_nodules/bootstrap/dist/css/js')));
+
+19. Open terminal in vs code- ctrl + ~
+
+20. to start server
+package.json > 
+"scripts": {
+  "start": set DEBUG=* & server.js
+}
+In terminal : npm start
+21. ESLint - powerful static code analysis tool. ( can refer course in pluralsight)
+22. npm install -g eslint - install globally & allows to access from command prompt
+23. eslint --init
+24. npm test || npm start
+exceppt these two we have to d npm run lint (if "scripts": { "lint":" eslint sever.js"})
+25. Refactoring Tips in VS Code
+rename - double click, ctrl + F2
+./node_modules/.bin/eslint server.js --fix
+26. npm install --save nodemon
+Nodemon starts your application automatically by monitoring you code chnages and restarting the server.
+27. Configure nodemon in package.json
+"nodemonConfig": {
+  "restartable":"rs",
+  "ignore":["node_modules/**/node_modules"],
+  "delay":"2500",
+  "env": {
+    "NODE_ENV": "development",
+    "PORT": 4000
+  }
+}
+28.Templating Engine
+app.set('views','src/views');
+app.set('view engine', 'pug');
+
+npm install pug
+
+29. Setting Sql Database
+
+npm install mssql --save
+const sql = require('mssql');
+.then()  - is promise callback
+
+30. to debug all files ( add *)
+"scripts": {
+  "start": "DEBUG=app:* nodemon app.js"
+}
+
+31. (){}() : called as IIFE
+
+32. 
+
+
+
+********** Project Practise ***************
+
+1. require('fs')  - allow read/write files
+
+2. require('path') - allow to add absolute path.
+
+3. .get takes two paramters, one link other callback funcion.
+
+4. 
+
+************ Node RestApi & Authentication ************
+
+1. npm install express jsonwebtoken express-jwt --save
+
+2. npm install --save-dev gulp@^3.9.0 gulp-babel@6.1.2 gulp-load-plugins@^1.2.0 gulp-nodemon@^2.0.6
+
+ 
