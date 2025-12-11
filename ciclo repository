@@ -1,0 +1,108 @@
+import pool from '../config/db.ts';
+import { QueryResult } from 'pg';
+
+// Tipo base para a tabela ciclo_desempenho
+export interface Ciclo {
+    id: number;
+    nome: string;
+    data_inicio: string; // Usaremos string para representação de data
+    data_fim: string;
+    descricao?: string;
+    criado_por: number; // ID do usuário que criou
+}
+
+export const cicloRepository = {
+
+    /**
+     * Cria um novo ciclo de desempenho no banco de dados.
+     */
+    async create(data: Omit<Ciclo, 'id'>): Promise<Ciclo> {
+        const { nome, data_inicio, data_fim, descricao, criado_por } = data;
+        const query = `
+            INSERT INTO public.ciclo_desempenho (nome, data_inicio, data_fim, descricao, criado_por)
+            VALUES ($1, $2, $3, $4, $5)
+            RETURNING *;
+        `;
+        const result: QueryResult<Ciclo> = await pool.query(query, [nome, data_inicio, data_fim, descricao, criado_por]);
+        return result.rows[0];
+    },
+
+    /**
+     * Lista todos os ciclos de desempenho.
+     */
+    async list(): Promise<Ciclo[]> {
+        const query = `
+            SELECT id, nome, data_inicio, data_fim, descricao, criado_por, created_at
+            FROM public.ciclo_desempenho
+            ORDER BY data_inicio DESC;
+        `;
+        const result: QueryResult<Ciclo> = await pool.query(query);
+        return result.rows;
+    },
+
+    /**
+     * Busca um ciclo pelo ID.
+     */
+    async getById(id: number): Promise<Ciclo | null> {
+        const query = `
+            SELECT id, nome, data_inicio, data_fim, descricao, criado_por
+            FROM public.ciclo_desempenho
+            WHERE id = $1;
+        `;
+        const result: QueryResult<Ciclo> = await pool.query(query, [id]);
+        return result.rows[0] || null;
+    },
+
+    /**
+     * Atualiza um ciclo existente pelo ID.
+     */
+    async update(id: number, data: Partial<Omit<Ciclo, 'id'>>): Promise<Ciclo | null> {
+        const setClauses: string[] = [];
+        const values: any[] = [];
+        let index = 1;
+
+        if (data.nome !== undefined) {
+            setClauses.push(`nome = $${index++}`);
+            values.push(data.nome);
+        }
+        if (data.data_inicio !== undefined) {
+            setClauses.push(`data_inicio = $${index++}`);
+            values.push(data.data_inicio);
+        }
+        if (data.data_fim !== undefined) {
+            setClauses.push(`data_fim = $${index++}`);
+            values.push(data.data_fim);
+        }
+        if (data.descricao !== undefined) {
+            setClauses.push(`descricao = $${index++}`);
+            values.push(data.descricao);
+        }
+        
+        if (setClauses.length === 0) {
+            // Nenhuma coluna para atualizar
+            return this.getById(id);
+        }
+
+        // Adiciona o ID ao final da lista de valores para a cláusula WHERE
+        values.push(id); 
+
+        const query = `
+            UPDATE public.ciclo_desempenho
+            SET ${setClauses.join(', ')}, updated_at = NOW()
+            WHERE id = $${index}
+            RETURNING *;
+        `;
+        const result: QueryResult<Ciclo> = await pool.query(query, values);
+        return result.rows[0] || null;
+    },
+
+    /**
+     * Remove um ciclo pelo ID.
+     */
+    async remove(id: number): Promise<boolean> {
+        const query = 'DELETE FROM public.ciclo_desempenho WHERE id = $1;';
+        const result: QueryResult<any> = await pool.query(query, [id]);
+        // Se deletou pelo menos uma linha, retorna true
+        return result.rowCount > 0;
+    }
+};
